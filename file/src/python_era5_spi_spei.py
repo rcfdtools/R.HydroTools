@@ -3,6 +3,7 @@
 # Required variables: 'tp' (total precipitation) and 'pev' (potential evaporation)
 # ERA5 World >>  https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means
 # ERA5 Land >> https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-monthly-means
+# Sample data: https://github.com/rcfdtools/R.TSIG/tree/main/file/data/ERA5
 # https://gmd.copernicus.org/articles/17/7083/2024/
 # https://pypi.org/project/climate-indices/
 # https://pyet.readthedocs.io/en/latest/
