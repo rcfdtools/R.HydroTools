@@ -60,7 +60,7 @@ from climate_indices.vocabulary import Distribution
 # Main directory and time scales
 output_folder = 'C:/Temp/'
 case_study_name = 'Colombia'
-time_scales = [3, 6, 9, 12, 24, 48]
+time_scales = [1, 3, 6, 12, 24, 48]
 
 # 1. Load ERA5 monthly averaged reanalysis NetCDF file
 ds = xr.open_dataset(output_folder + "ERA5_land_monthly_climatological_var_010dd_pev_tp_Colombia.nc")
