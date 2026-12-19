@@ -24,6 +24,7 @@ input_coords_epsg = 32618  # ● CRS of your entry clip bounding box coordinates
 target_epsg = 32618 # ● Coordinate system in the .n5 NISAR file Example: WGS 84 / UTM zone 18N (or 4326 for Lat/Lon)
 frequency = 'A' # ● Frequency to export: A (10 meters in Colombia South America), B (80 meters in Colombia South America)
 vars_to_extract = ['HHHH', 'HVHV'] # ● vars or polarizations to export
+output_filename_prefix = 'NISAR_GCOV'
 os.makedirs(output_path, exist_ok=True)
 
 # 2. Define your desired EPSG and entry coordinate limits (min_x, min_y, max_x, max_y)
@@ -70,5 +71,5 @@ for var_name in vars_to_extract:
             'crs': CRS.from_epsg(target_epsg)
         })
 
-        with rasterio.open(output_path+f'/nisar_{var_name}_{date}_clip.tif', 'w', **out_meta) as dst:
+        with rasterio.open(output_path+f'/{output_filename_prefix}_{var_name}_{date}_clip.tif', 'w', **out_meta) as dst:
             dst.write(clipped_data, 1)
