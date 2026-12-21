@@ -2,6 +2,7 @@
 # https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/arcgispro_station_len_years.py
 # Running info: This script has to be run in the ArcGIS Pro Field Calculator
 # CNE Colombia: https://www.datos.gov.co/Ambiente-y-Desarrollo-Sostenible/Cat-logo-Nacional-de-Estaciones-del-IDEAM/hp9r-jxuu
+# Call the function as
 # LYearS: len_years_serie(!FechaInst!, !FechaSusp!)[0]
 # LYearSTW: len_years_serie(!FechaInst!, !FechaSusp!)[1]
 
