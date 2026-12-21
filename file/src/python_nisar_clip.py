@@ -1,7 +1,7 @@
-# Clip a .n5 NISAR GCOV file with coordinate limits
+# Clip a .n5 NISAR GCOV file with user coordinate extent limits
 # https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py
 # https://github.com/rcfdtools/R.TSIG/tree/main/file/data/NISAR
-#
+# Running info: This script has to be run directly in Python Standalone
 # Explore the .n5 file with https://www.hdfgroup.org/download-hdfview/
 # May require adjust the java memory limit as follows
 # C:\Users\R\AppData\Local\HDFView\app\HDFView.cfg
@@ -29,7 +29,7 @@ os.makedirs(output_path, exist_ok=True)
 
 # 2. Define your desired EPSG and entry coordinate limits (min_x, min_y, max_x, max_y)
 # QGIS extent: x_min(@geometry), y_min(@geometry), x_max(@geometry), y_max(@geometry)
-min_x, min_y, max_x, max_y = 634218.4390992582, 599114.4549752565, 644135.6301104942 ,608535.7864359305  # (west, south, east, north)
+min_x, min_y, max_x, max_y = 634218.4390992582, 599114.4549752565, 644135.6301104942 ,608535.7864359305 # ● (west, south, east, north)
 
 # 3. Clip
 for var_name in vars_to_extract:

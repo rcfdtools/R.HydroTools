@@ -1,5 +1,6 @@
-# https://github.com/rcfdtools
 # Print a shapefile table content in console as a Markdown table
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_print_formatted_table.py
+# Running info: This script has to be run directly in Python Standalone
 
 # Libraries
 import geopandas as gpd

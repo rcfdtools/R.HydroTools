@@ -1,6 +1,6 @@
 # SPI & SPEI index calculation using ERA5 datasets with the climate_indices library
 # https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py
-# Running info: This script has to be run directly in Standalone Python
+# Running info: This script has to be run directly in Python Standalone
 # Sample data: https://github.com/rcfdtools/R.TSIG/tree/main/file/data/ERA5
 # Required variables: 'tp' (total precipitation) and 'pev' (potential evaporation)
 # ERA5 World >>  https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means
