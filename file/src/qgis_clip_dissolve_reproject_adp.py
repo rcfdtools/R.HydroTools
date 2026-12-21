@@ -1,5 +1,6 @@
-# https://github.com/rcfdtools
-# Clip, Dissolve, Reproject and calculates the area percentual distribution APD
+# Clip, Dissolve, Reproject and calculates the Area Percentual Distribution (APD)
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_clip_dissolve_reproject_adp.py
+# Running info: This script has to be run in QGIS Python Console
 # Before run set Settings / Options / Processing / General / Invalid features filtering / Do not filter
 
 # Libraries
@@ -24,7 +25,6 @@ output_file_dissolve_path_reprojected = f'{output_path}{output_file_clip_name}Di
 crs_target = QgsCoordinateReferenceSystem(f'EPSG:{crs_target_code}')
 area_field = ['Aha', QVariant.Double]
 areapd_field = ['APD', QVariant.Double] # ● APD correspond to Area Percentual Distribution
-
 
 # Load the vector layers into QGIS
 input_layer = QgsVectorLayer(input_layer_path, 'InputLayer', 'ogr')

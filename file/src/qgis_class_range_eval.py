@@ -1,4 +1,4 @@
-# QGIS class range number into a field value
+# Class range number into a field value
 # https://github.com/rcfdtools
 # Running info: This script has to be loaded in QGIS into a Field Calculator function
 # Call the function as: class_range_eval("your_value_field")
