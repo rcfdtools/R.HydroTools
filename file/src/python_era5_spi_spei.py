@@ -1,9 +1,10 @@
+# SPI & SPEI index calculation using ERA5 datasets with the climate_indices library
 # https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py
-# SPI & SPEI index calculation using ERA5 datasets with climate_indices library
+# Running info: This script has to be run directly in Standalone Python
+# Sample data: https://github.com/rcfdtools/R.TSIG/tree/main/file/data/ERA5
 # Required variables: 'tp' (total precipitation) and 'pev' (potential evaporation)
 # ERA5 World >>  https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means
 # ERA5 Land >> https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-monthly-means
-# Sample data: https://github.com/rcfdtools/R.TSIG/tree/main/file/data/ERA5
 # https://gmd.copernicus.org/articles/17/7083/2024/
 # https://pypi.org/project/climate-indices/
 # https://pyet.readthedocs.io/en/latest/
@@ -111,6 +112,7 @@ for scale in time_scales:
     out_ds = xr.Dataset({f'spi{scale}': spi_v, f'spei{scale}': spei_v})
     out_ds.to_netcdf(f'{output_folder}era5_spi{scale}_spei{scale}_{case_study_name}.nc')
     del spi_v, spei_v
+
 
 '''
 Key ERA5 Caveats to Watch For: 
