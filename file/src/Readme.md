@@ -1,6 +1,6 @@
 <div align="center"><img alt="R.HydroTools" src="../graph/R.HydroTools.svg" width="300px"></div>
 
-# HydroTools - Complementary Source Code Scripts
+# ⚡HydroTools - Complementary Source Code Scripts
 
 | Script                                                                                                                        | Description                                                                                       | Software   |
 |-------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|------------|
