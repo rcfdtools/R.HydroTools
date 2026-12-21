@@ -1,9 +1,9 @@
-# https://github.com/rcfdtools
-# Calculate the hipotetical stations year length in a full range or in a specified time window
+# Calculate the hypothetical CNE stations year length in a full range or in a specified time window
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/arcgispro_station_len_years.py
+# CNE Colombia: https://www.datos.gov.co/Ambiente-y-Desarrollo-Sostenible/Cat-logo-Nacional-de-Estaciones-del-IDEAM/hp9r-jxuu
 # This script has to be run in the ArcGIS Pro Field Calculator
 # LYearS: len_years_serie(!FechaInst!, !FechaSusp!)[0]
 # LYearSTW: len_years_serie(!FechaInst!, !FechaSusp!)[1]
-
 
 from datetime import datetime
 date_format = '%d/%m/%Y'

@@ -1,0 +1,8 @@
+# HydroTools - Source Code Scripts
+
+| Script                                                                                                                        | Description                                                                                       | Software   |
+|-------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|------------|
+| [arcgispro_station_len_years.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/arcgispro_station_len_years.py) | Calculate the hypothetical CNE stations year length in a full range or in a specified time window | ArcGIS Pro |
+|                                                                                                                               |                                                                                                   |            |
+|                                                                                                                               |                                                                                                   |            |
+|                                                                                                                               |                                                                                                   |            |
