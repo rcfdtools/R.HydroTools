@@ -1,9 +1,7 @@
-# https://github.com/rcfdtools
 # Print a table or a shapefile table content in console
-# This script has to be run in the QGIS Python console
-# Stop editing before run the script
-# Make sure the UC layer is selected in the Layers panel
-# Tested in QGIS 3.44.6
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_print_formatted_table.py
+# Running info: This script has to be run in QGIS Python Console (Tested in QGIS 3.44.6)
+# Stop editing before run the script and make sure the layer or table is selected in the Layers panel
 # Before run: Open OSGeo4W Shell and run python -m pip install tabulate
 
 # Libraries
@@ -23,4 +21,4 @@ if layer:
     print(tabulate(table_data, headers=field_names, tablefmt='markdown'))
 
 else:
-    print("No active layer found or layer is not a vector layer.")
+    print("No active vector layer or table selected.")
