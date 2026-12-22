@@ -1,0 +1,8 @@
+Notes
+
+# Running info: This script has to be run directly in Python Standalone
+# Running info: This script has to be run in QGIS Python Console
+# Running info: This script has to be loaded in QGIS into a Field Calculator function
+# Call the function as: 
+# Stop editing before run the script and make sure the layer is selected in the Layers panel
+
