@@ -1,9 +1,10 @@
-# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_netcdfstat.py
 # ERA5 zonal statistics over a polygon layer
-# QGIS script: tested in version 3 and 4 with Qt5 and Qt6
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_netcdf_stat.py
+# Running info: This script has to be run in QGIS Python Console
+# QGIS script: tested in version 3 with Qt5 and 4 with Qt6
 # ERA5 Land >> https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-monthly-means
 # Before run:
-# • The polygon layer requieres the geodethic area value over a real variable (20, 20) called AGm2 calculate as $area
+# • The polygon layer requieres the geodetic area value over a real variable (20, 20) called AGm2 calculate as $area
 # • User must create the folder /temp/stat/ and /table
 # • From the ERA5 netCDF file, export the required variable into a .tif file
 
