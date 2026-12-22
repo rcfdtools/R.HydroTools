@@ -1,6 +1,9 @@
-# NetCDF band extraction
-# 0. Load the required .nc variable into QGIS layers.
-# 1. Export to a Tiff file.
+# NetCDF bands extraction to individual GeoTIFF's files
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_netcdf_band_extraction.py
+# Running info: This script has to be run in QGIS Python Console
+# 0. Load the required .nc variable into QGIS layers
+# 1. Export to a multiband Tiff file
+
 import processing
 
 variable = 'ssr' 

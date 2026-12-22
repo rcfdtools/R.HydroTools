@@ -1,6 +1,6 @@
 # HEC-HMS: Geometric properties calculator, Tc, LT, .gage and .met sentences generator
 # https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_hechms_parameter.py
-# This script has to be run in QGIS 3+ (Tested versions: 3.44.9, 4.0.1)
+# Running info: This script has to be run in QGIS Python Console (Tested versions: 3.44.9, 4.0.1)
 # Subbasin layer and CN map has to use the same projection system
 # Before run, set Settings / Options / Processing / General / Invalid features filtering / Do not filter
 # Steps (QGIS doesn't recognize the geometric fields Akm2, Pkm.... after the first run)

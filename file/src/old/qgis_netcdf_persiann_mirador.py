@@ -1,6 +1,6 @@
-# https://github.com/rcfdtools
 # Processing Persiann & Mirador NetCDF files in QGIS
-# From OSGeo4W Shell install: 
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_netcdf_persiann_mirador.py
+# From OSGeo4W Shell install:
 # python -m pip install rasterio
 # Convert CRS from QGIS command
 # >gdal_translate -a_srs EPSG:4326 -of netCDF 3B42_Daily.20191230.7.nc4.nc 3B42_Daily.20191230.7.nc4.4326.nc
@@ -11,7 +11,7 @@ import numpy as np
 
 #Load file and check properties
 #src = rasterio.open(r'C:\Temp\QH6E\Datos\Mirador\3B42_Daily.20191230.7.nc4.nc')
-src = rasterio.open(r'C:\TSIG\Taller6\6E\Persiann\PERSIANN-CDR_v01r01_20191230_c20200522.nc')
+src = rasterio.open(r'C:\Temp\PERSIANN-CDR_v01r01_20191230_c20200522.nc')
 srcprofile = src.profile
 print(f'\nSource profile\n{srcprofile}')
 array = src.read(1) #1 means precipitation
