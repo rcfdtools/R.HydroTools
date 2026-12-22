@@ -1,13 +1,11 @@
-# https://github.com/rcfdtools/R.TSIG/blob/main/file/src/qgis_profile_slope_from_distance_elevation.py
 # Calculates the slope rate from a distance - elevation table
+# https://github.com/rcfdtools/R.TSIG/blob/main/file/src/qgis_profile_slope_from_distance_elevation.py
 #
-# This script has to be run in the QGIS Python console
-# Runnable for any table with the attributes Distance and Elevation values and one secuence profile, for multiple profiles you first filter one by one
-# Stop editing before run the script
-# Make sure the table layer is selected in the Layers panel
-# Tested in QGIS 4.2.3
+# Running info: This script has to be run in QGIS Python Console (Tested in QGIS 4.2.3)
+# Stop editing before run the script and make sure the layer is selected in the Layers panel
+# Runnable for any table with the attributes Distance and Elevation values and one sequence profile, for multiple profiles you first filter one by one
 #
-# QGIS preliminars
+# QGIS preliminary
 # With a river or line and a terrain surface: View / New Elevation Profile, and export the Distance - Elevation values table and save as .gpkg
 
 from qgis.PyQt.QtCore import QVariant
@@ -25,7 +23,7 @@ slope_field = 'Slope'
 # Add fields
 new_field_list = [slope_field] 
 for field in new_field_list:
-    # Check and delete existind required fields
+    # Check and delete existing required fields
     field_index = layer.fields().indexFromName(field)
     if field_index != -1:
         with edit(layer):
