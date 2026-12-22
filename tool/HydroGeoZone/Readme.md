@@ -1,7 +1,7 @@
 ## Zonificación hidrográfica de Colombia - Análisis de forma y densidad usando Python
 Keywords: `arcpy` `env` `arcpy.env.workspace` `arcpy.env.overwriteOutput` `datetime` `time` `Kc` `Gravelius` `Dd` `Dc` `arcpy.GetCount_management()` `arcpy.Describe()` `shapeType` `arcpy.ListFields()` `matplotlib` `arcpy.Statistics_analysis` `arcpy.SearchCursor()` `getValue()` `arcpy.Dissolve_management()` `arcpy.JoinField_management` `arcpy.AddField_management()` `arcpy.CalculateGeometryAttributes_management()` `arcpy.Intersect_analysis()` `arcpy.Statistics_analysis()` `arcpy.JoinField_management()` `arcpy.TableToExcel_conversion()` `open()` `.write()` `close()` 
 
-![HydroGeoZone.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/HydroGeoZone.png)
+![HydroGeoZone.png](Graph/HydroGeoZone.png)
 
 La zonificación hidrográfica de Colombia desde el punto de vista hidrológico, tiene sus inicios en el HIMAT mediante la Resolución 0337 del 1978, la cual establece que el país está conformado por cinco Áreas hidrográficas (1-Caribe, 2- Magdalena - Cauca, 3- Orinoco, 4- Amazonas y 5-Pacífico) que a su vez están divididas en Zonas Hidrográficas y subdivididas en Subzonas Hidrográficas. En ese entonces, el propósito de la zonificación fue de adoptar un sistema de codificación para estaciones Hidrometerológicas. Posteriormente, el IDEAM introduce esta zonificación para otros fines, tales como estudios y análisis hidrológicos relacionados con los informes ambientales, p.ej, el Índice de Aridez, el Escurrimiento y el Rendimiento Hídrico.[^1]
 
@@ -17,7 +17,7 @@ La zonificación de cuencas hidrográficas corresponde a tres niveles de jerarqu
 
 Las cuencas hidrográficas que entregan o desembocan sus aguas superficiales directamente de una área hidrográfica se denominaran zonas hidrográficas. Agrupan varias cuencas que se presentan como un subsistema hídrico con características de relieve y drenaje homogéneo y sus aguas tributan a través de un afluente principal hacia un área hidrográfica. Están integradas por cuencas de las partes altas, medias o bajas de una zona hidrográfica que captan agua y sedimentos de los tributarios de diferente orden tales como nacimientos de agua, arroyos, quebradas y ríos. Las cuencas que tributan sus aguas a su vez a las zonas hidrográficas se denomina subzonas hidrográficas. Ahora bien, respecto a la toponimia con que se identifican zonas y subzonas hidrográficas, a estas unidades se les asignó la toponimia de acuerdo con el nombre de la corriente más representativa o río principal o con el nombre heredado de la zonificación del HIMAT, que puede corresponder al espacio geográfico o región a la cual drenan las aguas superficiales.[^2]
 
-![SZHSubzonaHidrografica2013.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/SZHSubzonaHidrografica2013.png)
+![SZHSubzonaHidrografica2013.png](Graph/SZHSubzonaHidrografica2013.png)
 
 | AH  | Área Hidrográfica | ZH  | Zona Hidrográfica                  |
 |-----|-------------------|-----|------------------------------------|
@@ -180,7 +180,7 @@ Catálogo de objetos en Subzonas [^4]
 | RULEID       | RULEID         | Id único asignado por el sistema a la representación gráfica.                | Entero       |
 | Override     | Override       | Representación gráfica.                                                      | Blob         |
 
-![IDEAMZonificacionHidrograficaDescarga.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Screenshot/IDEAMZonificacionHidrograficaDescarga.png)
+![IDEAMZonificacionHidrograficaDescarga.png](Screenshot/IDEAMZonificacionHidrograficaDescarga.png)
 
 
 #### Drenajes de Colombia: tomados de datos abiertos IGAC - Escala 1:100k
@@ -191,20 +191,20 @@ Procedimiento:
 
 1. Ingrese al portal https://www.colombiaenmapas.gov.co/, en temática seleccione _Cartografía Básica_ y busque `Base de datos vectorial básica. Colombia. Escala 1:100.000. Año 2019`. En la parte inferior del _Detalle del Servicio_ seleccione en _Formato de descarga_ `Geodatabase` y de clic en _Descargar_, automáticamente iniciará la descarga a través de una orden de servicio. La GDB comprimida tiene un tamaño apoximado de 661 MB.
 
-![IGACGDB100k.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Screenshot/IGACGDB100k.png)
+![IGACGDB100k.png](Screenshot/IGACGDB100k.png)
 
 2. Descomprima la base de datos geográfica en la carpeta de descargas, cree un mapa nuevo en blanco en ArcGIS for Desktop o en ArcGIS Pro, agregue el mapa base _World Light Gray Canvas Base_ y desde el dataset `Superficies_Agua`, agregue la capa `Drenaje_Sencillo`.
 
-![IGACDrenajeSencillo100k.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Screenshot/IGACDrenajeSencillo100k.png)
+![IGACDrenajeSencillo100k.png](Screenshot/IGACDrenajeSencillo100k.png)
 
 3. Exporte la clase de entidad _Drenaje_Sencillo_ a un archivo de formas en formato Shapefile dentro de la carpeta `/Data` en D:\R.GISPython\HydroGeoZone. La versión descargada contiene 426719 entidades.
 
-![IGACDrenajeSencillo100kExport.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Screenshot/IGACDrenajeSencillo100kExport.png)
+![IGACDrenajeSencillo100kExport.png](Screenshot/IGACDrenajeSencillo100kExport.png)
 
 > Para el desarrollo del análisis no se ha utilizado la digitalización de la Base de datos vectorial básica - Colombia a Escala 1:25.000 del Año 2018 debido a que aún no se encuentran todas las planchas del país digitalizadas y almacenadas en la GDB disponible para descarga como se muestra en la siguiente imagen.
 
 Información disponible a escala 1:25k
-![IGACGDB25k.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Screenshot/IGACGDB25k.png)
+![IGACGDB25k.png](Screenshot/IGACGDB25k.png)
 
 Catálogo de objetos en Drenaje_Sencillo para capa en formato Shapefile
 
@@ -248,8 +248,8 @@ El detalle de los resultados obtenidos del análisis, ha sido generado automáti
 
 | Reporte                                                                                                                             | Descripción                                                                                                            |
 |-------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
-| [HydroGeoZoneDrainAll20211229.md](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/HydroGeoZoneDrainAll20211229.md)  | Análisis para SZH - Subzonas hidrográficas IDEAM 2013 y Drenajes Sencillos IGAC 2019 - Drenajes de todos los subtipos. |
-| [HydroGeoZoneDrainPer20211229.md](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/HydroGeoZoneDrainPer20211229.md)  | Análisis para SZH - Subzonas hidrográficas IDEAM 2013 y Drenajes Sencillos IGAC 2019 - Drenajes solo permanentes.      |
+| [HydroGeoZoneDrainAll20211229.md](HydroGeoZoneDrainAll20211229.md)  | Análisis para SZH - Subzonas hidrográficas IDEAM 2013 y Drenajes Sencillos IGAC 2019 - Drenajes de todos los subtipos. |
+| [HydroGeoZoneDrainPer20211229.md](HydroGeoZoneDrainPer20211229.md)  | Análisis para SZH - Subzonas hidrográficas IDEAM 2013 y Drenajes Sencillos IGAC 2019 - Drenajes solo permanentes.      |
 
 A continuación se presentan los resultados obtenidos a partir de la intersección espacial entre las SZH - Subzonas hidrográficas IDEAM del año 2013 con los drenajes permanentes e intermitentes IGAC a 2019.  
 
@@ -257,7 +257,7 @@ A continuación se presentan los resultados obtenidos a partir de la intersecci�
 
 > Debido a que existen algunas subzonas hidrográficas con el mismo código y como polígonos independientes, y debido a que el script principal realiza el proceso de unificación en entidades multiparte para garantizar que el conteo y estadísticos de análisis a partir de drenajes sea consistente en el proceso de intersección espacial, el número de polígonos de la capa original (316) corresponde a un total de 314 subzonas únicas como se muestra en los siguientes resultados. 
 
-![SZHSubzonaHidrograficaRangoArea2013.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/SZHSubzonaHidrograficaRangoArea2013.png)
+![SZHSubzonaHidrograficaRangoArea2013.png](Graph/SZHSubzonaHidrograficaRangoArea2013.png)
 
 
 #### SZH - subzonas hidrográficas por rango de área para cada AH - Área hidrográfica
@@ -267,84 +267,84 @@ Los resultados detallados de las sub-clasificaciones de área espacial para cada
 
 #### Forma y densidad por zonificación hidrográfica 
 
-AH - Áreas hidrográficas año 2013 con drenajes permanentes e intermitentes a 2019. [.zip](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Output/AreaHidrograficaEstadistica.zip).
+AH - Áreas hidrográficas año 2013 con drenajes permanentes e intermitentes a 2019. [.zip](Output/AreaHidrograficaEstadistica.zip).
 
-![AHAreaHidrograficaFormaDensidad2013All.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/AHAreaHidrograficaFormaDensidad2013All.png)
+![AHAreaHidrograficaFormaDensidad2013All.png](Graph/AHAreaHidrograficaFormaDensidad2013All.png)
 
-AH - Áreas hidrográficas año 2013 solo drenajes permanentes a 2019. [.zip](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Output/AreaHidrograficaEstadisticaSoloPermanente.zip)
+AH - Áreas hidrográficas año 2013 solo drenajes permanentes a 2019. [.zip](Output/AreaHidrograficaEstadisticaSoloPermanente.zip)
 
-ZH - Zonas hidrográficas año 2013 con drenajes permanentes e intermitentes a 2019. [.zip](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Output/ZonaHidrograficaEstadistica.zip).
+ZH - Zonas hidrográficas año 2013 con drenajes permanentes e intermitentes a 2019. [.zip](Output/ZonaHidrograficaEstadistica.zip).
 
 Mapa de áreas por ZH - Zona hidrográfica
-![ZHZonaHidrograficaArea.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/ZHZonaHidrograficaArea.png)
+![ZHZonaHidrograficaArea.png](Graph/ZHZonaHidrograficaArea.png)
 
 Mapa de número de drenajes por ZH - Zona hidrográfica
-![ZHZonaHidrograficaNumDrenajesAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/ZHZonaHidrograficaNumDrenajesAll.png)
+![ZHZonaHidrograficaNumDrenajesAll.png](Graph/ZHZonaHidrograficaNumDrenajesAll.png)
 
 Mapa de sumatoria de longitud de drenajes por ZH - Zona hidrográfica
-![ZHZonaHidrograficaSumLDrenajesAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/ZHZonaHidrograficaSumLDrenajesAll.png)
+![ZHZonaHidrograficaSumLDrenajesAll.png](Graph/ZHZonaHidrograficaSumLDrenajesAll.png)
 
 Mapa de Kc - Coeficiente de Compacidad por ZH - Zona hidrográfica
 
 > Debido a que algunas ZH - Zonas Hidrográficas están compuestas por entidades multiparte, se pueden presentar valores altos en el cálculo del índice de compacidad, p.ej, la zona `38 - Orinoco Directos` se compone de 5 entidades polígonos.   
 
-![ZHZonaHidrograficaKcAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/ZHZonaHidrograficaKcAll.png)
+![ZHZonaHidrograficaKcAll.png](Graph/ZHZonaHidrograficaKcAll.png)
 
 Mapa de Dd - Densidad de Drenajes por ZH - Zona hidrográfica
-![ZHZonaHidrograficaDdAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/ZHZonaHidrograficaDdAll.png)
+![ZHZonaHidrograficaDdAll.png](Graph/ZHZonaHidrograficaDdAll.png)
 
 Mapa de Dc - Densidad de Corrientes por ZH - Zona hidrográfica
-![ZHZonaHidrograficaDcAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/ZHZonaHidrograficaDcAll.png)
+![ZHZonaHidrograficaDcAll.png](Graph/ZHZonaHidrograficaDcAll.png)
 
-ZH - Zonas hidrográficas año 2013 con solo drenajes permanentes 2019. [.zip](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Output/ZonaHidrograficaEstadisticaSoloPermanente.zip)
+ZH - Zonas hidrográficas año 2013 con solo drenajes permanentes 2019. [.zip](Output/ZonaHidrograficaEstadisticaSoloPermanente.zip)
 
-SZH - Subzonas hidrográficas año 2013 con drenajes permanentes e intermitentes a 2019. [.zip](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Output/SubZonaHidrograficaEstadistica.zip).
+SZH - Subzonas hidrográficas año 2013 con drenajes permanentes e intermitentes a 2019. [.zip](Output/SubZonaHidrograficaEstadistica.zip).
 
 Mapa de áreas por SZH - Zona hidrográfica
-![SZHSubzonaHidrograficaArea.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/SZHSubzonaHidrograficaArea.png)
+![SZHSubzonaHidrograficaArea.png](Graph/SZHSubzonaHidrograficaArea.png)
 
 Mapa de número de drenajes por SZH - Subzona hidrográfica
-![SZHSubzonaHidrograficaNumDrenajesAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/SZHSubzonaHidrograficaNumDrenajesAll.png)
+![SZHSubzonaHidrograficaNumDrenajesAll.png](Graph/SZHSubzonaHidrograficaNumDrenajesAll.png)
 
 Mapa de sumatoria de longitud de drenajes por SZH - Subzona hidrográfica
-![SZHSubzonaHidrograficaSumLDrenajesAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/SZHSubzonaHidrograficaSumLDrenajesAll.png)
+![SZHSubzonaHidrograficaSumLDrenajesAll.png](Graph/SZHSubzonaHidrograficaSumLDrenajesAll.png)
 
 Mapa de Kc - Coeficiente de Compacidad por SZH - Subzona hidrográfica
 
-![SZHSubzonaHidrograficaKcAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/SZHSubzonaHidrograficaKcAll.png)
+![SZHSubzonaHidrograficaKcAll.png](Graph/SZHSubzonaHidrograficaKcAll.png)
 
 Mapa de Dd - Densidad de Drenajes por SZH - Subzona hidrográfica
-![SZHSubzonaHidrograficaDdAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/SZHSubzonaHidrograficaDdAll.png)
+![SZHSubzonaHidrograficaDdAll.png](Graph/SZHSubzonaHidrograficaDdAll.png)
 
 Mapa de Dc - Densidad de Corrientes por SZH - Subzona hidrográfica
-![SZHSubzonaHidrograficaDcAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/SZHSubzonaHidrograficaDcAll.png)
+![SZHSubzonaHidrograficaDcAll.png](Graph/SZHSubzonaHidrograficaDcAll.png)
 
 
 #### Matrices de dispersión en SZH - Subzonas hidrográficas
 
 Todos los subtipos de drenaje
 
-![PlotAreaVsFREQUENCYDrainAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/PlotAreaVsFREQUENCYDrainAll.png)
-![PlotAreaVsSUM_LDreDrainAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/PlotAreaVsSUM_LDreDrainAll.png)
-![PlotAreaVsKcDrainAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/PlotAreaVsKcDrainAll.png)
-![PlotAreaVsDdDrainAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/PlotAreaVsDdDrainAll.png)
-![PlotAreaVsDcDrainAll.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/PlotAreaVsDcDrainAll.png)
+![PlotAreaVsFREQUENCYDrainAll.png](Graph/PlotAreaVsFREQUENCYDrainAll.png)
+![PlotAreaVsSUM_LDreDrainAll.png](Graph/PlotAreaVsSUM_LDreDrainAll.png)
+![PlotAreaVsKcDrainAll.png](Graph/PlotAreaVsKcDrainAll.png)
+![PlotAreaVsDdDrainAll.png](Graph/PlotAreaVsDdDrainAll.png)
+![PlotAreaVsDcDrainAll.png](Graph/PlotAreaVsDcDrainAll.png)
 
 Solo drenajes subtipo permanente
 
-![PlotAreaVsFREQUENCYDrainPer.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/PlotAreaVsFREQUENCYDrainPer.png)
-![PlotAreaVsSUM_LDreDrainPer.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/PlotAreaVsSUM_LDreDrainPer.png)
-![PlotAreaVsKcDrainPer.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/PlotAreaVsKcDrainPer.png)
-![PlotAreaVsDdDrainPer.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/PlotAreaVsDdDrainPer.png)
-![PlotAreaVsDcDrainPer.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/PlotAreaVsDcDrainPer.png)
+![PlotAreaVsFREQUENCYDrainPer.png](Graph/PlotAreaVsFREQUENCYDrainPer.png)
+![PlotAreaVsSUM_LDreDrainPer.png](Graph/PlotAreaVsSUM_LDreDrainPer.png)
+![PlotAreaVsKcDrainPer.png](Graph/PlotAreaVsKcDrainPer.png)
+![PlotAreaVsDdDrainPer.png](Graph/PlotAreaVsDdDrainPer.png)
+![PlotAreaVsDcDrainPer.png](Graph/PlotAreaVsDcDrainPer.png)
 
 
 #### Ejecución en ArcGIS Pro
 
-![Python3.7.11ArcGISPro2.9.0.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Screenshot/Python3.7.11ArcGISPro2.9.0.png)
+![Python3.7.11ArcGISPro2.9.0.png](Screenshot/Python3.7.11ArcGISPro2.9.0.png)
 
 
-### Script [HydroGeoZone.py](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/HydroGeoZone.py)
+### Script [HydroGeoZone.py](HydroGeoZone.py)
 
 ```
 # -*- coding: UTF-8 -*-
@@ -369,7 +369,7 @@ arcpy.env.overwriteOutput = True
 dataPath = absolutePath+'/Data/'
 outputPath = absolutePath+'/Output/'
 outputPathGraph = absolutePath+'/Graph/'
-urlGitHubFile = 'https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/'
+urlGitHubFile = ''
 hydroSubZoneLayerIn = dataPath+'Zonificacion_hidrografica_2013.shp'
 drainageLayerIn = dataPath+'Drenaje_Sencillo.shp'
 drainageLayer = outputPath+'DrenajeSencilloFiltro.shp'  # Capa drenajes filtro solo permanentes
@@ -437,7 +437,7 @@ def CapaPropiedades(capa):
 
 # Cabecera
 PrintLog('## Zonificación hidrográfica de Colombia - Análisis de forma y densidad usando Python - ' + titleAuxTxt, True)
-PrintLog('\n![HydroGeoZone.png](https://github.com/rcfdtools/R.GISPython/blob/main/HydroGeoZone/Graph/HydroGeoZone.png)')
+PrintLog('\n![HydroGeoZone.png](Graph/HydroGeoZone.png)')
 PrintLog('\n* Archivo de resultados: ' + fileLogName +
          '\n* Fecha y hora de inicio de ejecución: ' + str(datetime.now()) +
          '\n* Script compatible con: ArcGIS for Desktop 10.6+ y ArcGIS Pro'

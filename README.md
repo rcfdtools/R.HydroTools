@@ -91,7 +91,7 @@ Python es un potente lenguaje de programación interpretado con licencia de cód
 
 ### 1. Fundamentos
 
-Este tema presenta los fundamentos básicos generales necesarios para la comprensión de la sintaxis propia de este lenguaje, requerida para la ejecución de instrucciones por consola o para la codificación de scripts.  
+Esta unidad temática presenta los fundamentos básicos generales necesarios para la comprensión de la sintaxis propia de este lenguaje, requerida para la ejecución de instrucciones por consola o para la codificación de scripts.  
 
 | Microcontenido                                                                                                                                                             | Alcance                                                                                                                                                                                                                                                                                                                                                                                                     | Software               |
 |----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|
