@@ -1,4 +1,4 @@
-# Print a table or a shapefile table content in console
+# Print a table or a shapefile table content in console as a Markdown table
 # https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_print_formatted_table.py
 # Running info: This script has to be run in QGIS Python Console (Tested in QGIS 3.44.6)
 # Stop editing before run the script and make sure the layer or table is selected in the Layers panel

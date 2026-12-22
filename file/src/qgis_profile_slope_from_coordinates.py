@@ -1,23 +1,21 @@
+# Calculates distance deltas, distance and slope rate from a layer or table with coordinates
 # https://github.com/rcfdtools/R.TSIG/blob/main/file/src/qgis_profile_slope_from_coordinates.py
-# Calculates distance delta, distance and slope rate from a layer o table with coordinates
 # ArcGIS Pro sample: https://github.com/rcfdtools/R.SIGE/blob/main/activity/DEMProfile/Readme.md
 #
-# This script has to be run in the QGIS Python console
-# Runnable for any geometry layer or table with the attributes CX, CY, CZ and only one secuence or entity profile, for multiple profiles you must filter one by one
-# Records in the table has to be in the original geometry secuence FID
-# Stop editing before run the script
-# Make sure the layer is selected in the Layers panel
-# Tested in QGIS 4.2.3
+# Running info: This script has to be run in QGIS Python Console (Tested in QGIS 4.2.3)
+# Stop editing before run the script and make sure the layer is selected in the Layers panel
+# Runnable for any geometry layer or table with the attributes CX, CY, CZ and only one sequence or entity profile, for multiple profiles you must filter one by one
+# Records in the table has to be in the original geometry sequence FID
 #
-# QGIS preliminars
-#   Optional: Vector Geometry / Smooth (Iteration: 10, Offset: 0.25, Maximum node angle to smooth: 180)
-#   From a vector line with multiple nodes >> Vector Geometry / Extract vertices
-#   From a straigth vector line >> Vector General / Split Lines by Maximum Length
-#   From a straigth vector line >> Vector Geometry / Extract specific vertices
-#   NodeID(int, 0 to n) = id(@geometry)
-#   CX(real) = x(@geometry)
-#   CY(real) = y(@geometry)
-#   CZ(real) values >> Raster Analysis / Sample Raster Values
+# QGIS preliminary
+# Optional smooth line: Vector Geometry / Smooth (Iteration: 10, Offset: 0.25, Maximum node angle to smooth: 180)
+# From a vector line with multiple nodes >> Vector Geometry / Extract vertices
+# From a straight vector line >> Vector General / Split Lines by Maximum Length
+# From a straight vector line >> Vector Geometry / Extract specific vertices
+# NodeID(int, 0 to n) = id(@geometry)
+# CX(real) = x(@geometry)
+# CY(real) = y(@geometry)
+# CZ(real) values >> Raster Analysis / Sample Raster Values
 
 
 from qgis.PyQt.QtCore import QVariant
@@ -38,7 +36,7 @@ slope_field = 'Slope' # Slope value
 # Add fields
 new_field_list = [dist_delta_field, distance_field, slope_field] 
 for field in new_field_list:
-    # Check and delete existind required fields
+    # Check and delete existing required fields
     field_index = layer.fields().indexFromName(field)
     if field_index != -1:
         with edit(layer):
