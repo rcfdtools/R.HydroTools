@@ -1,12 +1,11 @@
-# https://github.com/rcfdtools
-# Calculate the hipotetical stations year length in a full range or in a specified time window
-# This script has to be run in the QGIS Python console
-# Stop editing before run the script
-# Make sure a layer is selected in the Layers panel
+# Calculate the hypothetical stations year length in a full range or in a specified time window
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_station_len_years.py
+# Running info: This script has to be run in QGIS Python Console (Tested in QGIS 3.44.6)
+# Stop editing before run the script and make sure the layer is selected in the Layers panel
 # Before run create manually the follow fields:
 # FInst = to_date("FECHA_INSTALACION",'dd/M/yyyy')
 # FSus = to_date("FECHA_SUSPENSION",'dd/M/yyyy')
-# Tested in QGIS 3.44.6
+
 
 from qgis.PyQt.QtCore import QVariant
 from qgis.core import QgsField, edit

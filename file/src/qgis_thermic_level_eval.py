@@ -1,12 +1,13 @@
-# https://github.com/rcfdtools
-# This script has to be loaded in QGIS into a Field Calculator function
+# Topographic thermic level class range
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_thermic_level_eval.py
+# Running info: This script has to be loaded in QGIS into a Field Calculator function
 # Call the function as: thermiclevel("your_elevation_field")
 # return i[1] give you the Tag and return i[0] the range value
 
 from qgis.core import *
 from qgis.gui import *
 
-@qgsfunction(group='_TSIG', referenced_columns=[])
+@qgsfunction(group='rcfdtools', referenced_columns=[])
 def thermiclevel(elevation):
   thermicLevelVal = [[1000, 'Cálido, hasta 1000 m.s.n.m'],
                      [2000, 'Templado, de 1000 a 2000 m.s.n.m'],

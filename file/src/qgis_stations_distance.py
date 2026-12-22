@@ -1,20 +1,16 @@
-# https://github.com/rcfdtools
-# Calculate distance between a reference station and multiple stations with transform coordinates 
-# This script has to be run in the QGIS Python console
+# Calculate distance between a reference station and multiple stations with coordinates transformation
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_stations_distance.py
 # Only for points layer
-# Stop editing before run the script
-# Make sure a point layer is selected in the Layers panel
-# Tested in QGIS 3.44.6
+# Running info: This script has to be run in QGIS Python Console (Tested in QGIS 3.44.6)
+# Stop editing before run the script and make sure the layer is selected in the Layers panel
 
 from qgis.PyQt.QtCore import QVariant
 from qgis.core import QgsField, edit
 import qgis.utils
 from math import *
 
-
 # Get the active layer from Layer panel
 layer = iface.activeLayer()
-
 
 # General parameters
 cx_ref = 4635914.2014494929 # Main station x coordinate ●
@@ -30,7 +26,6 @@ dist3d_name = f'Dist3D{crs_destination}'
 direction_name = f'Direct{crs_destination}' # Calculated in gradians
 inclination_name = f'Inclin{crs_destination}' # Calculated in gradians
 transform = QgsCoordinateTransform(QgsCoordinateReferenceSystem(f'EPSG:{crs_source}'), QgsCoordinateReferenceSystem(f'EPSG:{crs_destination}'), QgsProject.instance())
-
 
 # Add fields and do calculations
 new_field_list = [cx_name, cy_name, dist2d_name, dist3d_name, direction_name, inclination_name]
@@ -70,7 +65,6 @@ if layer and layer.dataProvider().capabilities() & QgsVectorDataProvider.AddAttr
         layer.changeAttributeValue(fid, field_index, point_out.y())
     layer.commitChanges()
     print('Coordinates xy calculated.')
-    
 
     # Calculate 2D distance
     layer.startEditing()
@@ -123,10 +117,5 @@ if layer and layer.dataProvider().capabilities() & QgsVectorDataProvider.AddAttr
         layer.changeAttributeValue(feature.id(), field_index, inclination)
     layer.commitChanges()
     print('Inclinations calculated.')
-
-   
 else:
     print('Error: No active layer found, or the layer does not support adding or calculate fields.')
-
-
-### Test

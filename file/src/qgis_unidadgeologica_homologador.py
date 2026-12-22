@@ -1,14 +1,11 @@
-# https://github.com/rcfdtools
-# Geology homologation from AGC to ANLA model
-# This script has to be run in the QGIS Python console
-# Stop editing before run the script
-# Make sure the UC layer is selected in the Layers panel
-# Tested in QGIS 3.44.6
+# Geology homologation from the Colombian Geologic Atlas (AGC) Chronostratigraphic Units (UC) to the ANLA model
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_unidadgeologica_homologador.py
+# Running info: This script has to be run in QGIS Python Console (Tested in QGIS 3.44.6)
+# Stop editing before run the script and make sure the layer is selected in the Layers panel
 
 from qgis.PyQt.QtCore import QVariant
 from qgis.core import QgsField, edit
 import qgis.utils
-
 
 # Get the active layer from Layer panel
 layer = iface.activeLayer()
