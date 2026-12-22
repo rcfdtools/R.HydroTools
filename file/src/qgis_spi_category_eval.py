@@ -1,8 +1,8 @@
-# https://github.com/rcfdtools
-# SPI categories
-# This script has to be loaded in QGIS into a Field Calculator function
+# SPI categories and colors
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_spi_category_eval.py
+# Running info: This script has to be loaded in QGIS into a Field Calculator function
 # Call the function as: spi_category("your_spi_field")
-# return i[1] give you the Tag, return i[0] the range value, return i[2] the colour
+# return i[1] give you the Tag, return i[0] the range value, return i[2] the color
 # ERA5 Collection: Monthly drought indices from 1940 to present derived from ERA5 reanalysis
 # https://cds.climate.copernicus.eu/
 # https://drought.emergency.copernicus.eu/data/factsheets/factsheet_spi.pdf

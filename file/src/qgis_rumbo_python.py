@@ -1,10 +1,11 @@
-# https://github.com/rcfdtools
+# Course and distance calculation from deltas to points
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_rumbo_python.py
+# Running info: This script has to be loaded in QGIS into a Field Calculator function
 # Calling function and return:
 # dist = coursepy(cx, cy, dcx, dcy)[0]
 # course = coursepy(cx, cy, dcx, dcy)[1]
 # label = coursepy(cx, cy, dcx, dcy)[2]
-# Sample for label:
-# print(coursepy(10, 20, 50, 38)[2])
+# Sample for label: print(coursepy(10, 20, 50, 38)[2])
 
 from qgis.core import *
 from qgis.gui import *
@@ -13,7 +14,7 @@ from qgis.gui import *
 from math import *
 import math as math
 
-@qgsfunction(group='Custom', referenced_columns=[])
+@qgsfunction(group='rcfdtools', referenced_columns=[])
 
 def coursepy(cx, cy, dcx, dcy):
     roundv = 6
@@ -34,5 +35,3 @@ def coursepy(cx, cy, dcx, dcy):
         course = "S" + str(round(ang, roundv)) + "W"
     label = f"D(m): {round(dist, roundv)}\nCourse: {course}"   
     return [round(dist, roundv), course, label]
-
-
