@@ -24,6 +24,7 @@ main_path = 'C:/TSIG/' # ● Processing local path
 raster_path = main_path+'grid/ERA5_land_monthly_climatological_var_010dd_ssr_Colombia.tif' # ● Multiband map grid series. Each band correspond to a time step
 polygon_path = main_path+'shp/ColombiaDptoContinental.shp' # ● Polygons shapefile for stats 
 output_path = main_path+'temp/stat/'
+os.makedirs(output_path, exist_ok=True) # Check *********
 output_stat_file = main_path+'table/'+variable+'_stat.csv'
 print(f'Temporal output path: {output_path}')
 

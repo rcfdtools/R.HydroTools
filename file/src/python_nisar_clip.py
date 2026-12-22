@@ -3,6 +3,7 @@
 # https://github.com/rcfdtools/R.TSIG/tree/main/file/data/NISAR
 # Running info: This script has to be run directly in Python Standalone
 # Explore the .n5 file with https://www.hdfgroup.org/download-hdfview/
+# Explore NISAR images and paths in https://worldview.earthdata.nasa.gov/
 # May require adjust the java memory limit as follows
 # C:\Users\R\AppData\Local\HDFView\app\HDFView.cfg
 # [JavaOptions]
