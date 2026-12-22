@@ -1,8 +1,7 @@
-# https://github.com/rcfdtools
-# Area percentual distribution calculator - APD
-# This script has to be run in the QGIS Python console
-# Stop editing before run the script
-# Make sure the layer is selected in the Layers panel
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_distribucion_porcentual.py
+# Basic area percentual distribution calculator (APD)
+# Running info: This script has to be run in QGIS Python Console
+# Stop editing before run the script and make sure the layer is selected in the Layers panel
 # Tested in QGIS 3.44.6
 
 from qgis.PyQt.QtCore import QVariant
