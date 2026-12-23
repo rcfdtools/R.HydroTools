@@ -9,6 +9,7 @@
 # [JavaOptions]
 # java-options=-Xmx6144M
 
+# Libraries
 import rasterio
 from rasterio.crs import CRS
 from rasterio.warp import transform_bounds
@@ -17,16 +18,29 @@ import rioxarray as rxr
 import os
 
 # 1. File path and internal HDF5 dataset path (example: GCOV frequencyA HHHH)
-main_path = 'F:/Temp/' # ● Your local project directory
+nisar_product = 'GCOV' # ● GCOV or GUNW NISAR dataset product to process, used for the path assemble and the file export
+date = '20261204' # ● NISAR capture date to set in exported file names
+frequency = 'A' # ● Frequency to export: A (GCOV: 10 to 12 meters in Colombia South America. GUNW: 80 meters and 20 for Coherence Magnitude), B (GCOV: 80 meters in Colombia South America)
+main_path = 'C:/Temp/' # ● Your local project directory
 output_path = main_path+'clip' # ● Your local temporal output directory
-h5_path = main_path+'NISAR_L2_PR_GCOV_023_083_D_086_4005_DHDH_A_20260619T232055_20260619T232129_P05023_N_F_J_001.h5' # ● Your NISAR file
-date = '20260619' # ● NISAR capture date to set exported file names
-input_coords_epsg = 32618  # ● CRS of your entry clip bounding box coordinates
-target_epsg = 32618 # ● Coordinate system in the .n5 NISAR file Example: WGS 84 / UTM zone 18N (or 4326 for Lat/Lon)
-frequency = 'A' # ● Frequency to export: A (10 meters in Colombia South America), B (80 meters in Colombia South America)
-vars_to_extract = ['HHHH', 'HVHV'] # ● vars or polarizations to export
-output_filename_prefix = 'NISAR_GCOV'
 os.makedirs(output_path, exist_ok=True)
+h5_path = main_path+'NISAR_L2_PR_GCOV_037_083_D_086_4005_DHDH_A_20261204T232053_20261204T232129_P05036_N_F_J_001.h5' # ● Your NISAR file
+#h5_path = main_path+'NISAR_L2_PR_GUNW_037_083_D_086_038_4000_SH_20261204T232053_20261204T232129_20261216T232054_20261216T232131_P05036_N_F_J_001.h5' # ● Your NISAR file
+input_coords_epsg = 32618  # ● CRS of your entry clip bounding box coordinates, 32618 in Colombia
+target_epsg = 32618 # ● Coordinate system in the .n5 NISAR file Example: WGS 84 / UTM zone 18N (or 4326 for Lat/Lon)
+if nisar_product == 'GCOV':
+    # ● GCOV vars to export
+    vars_to_extract = ['HHHH', 'HVHV', 'numberOfLooks', 'rtcGammaToSigmaFactor']
+else:
+    # ● GUNW vars to export
+    vars_to_extract = ['pixelOffsets/HH/alongTrackOffset', 'pixelOffsets/HH/correlationSurfacePeak',
+                       'pixelOffsets/HH/slantRangeOffset', 'unwrappedInterferogram/HH/coherenceMagnitude',
+                       'unwrappedInterferogram/HH/connectedComponents',
+                       'unwrappedInterferogram/HH/ionospherePhaseScreen',
+                       'unwrappedInterferogram/HH/ionospherePhaseScreenUncertainty',
+                       'unwrappedInterferogram/HH/unwrappedPhase', 'unwrappedInterferogram/mask',
+                       'wrappedInterferogram/HH/coherenceMagnitude',
+                       'wrappedInterferogram/HH/wrappedInterferogram']
 
 # 2. Define your desired EPSG and entry coordinate limits (min_x, min_y, max_x, max_y)
 # QGIS extent: x_min(@geometry), y_min(@geometry), x_max(@geometry), y_max(@geometry)
@@ -34,7 +48,7 @@ min_x, min_y, max_x, max_y = 634218.4390992582, 599114.4549752565, 644135.630110
 
 # 3. Clip
 for var_name in vars_to_extract:
-    subdataset_path = f'/science/LSAR/GCOV/grids/frequency{frequency}/{var_name}' # ● For a different subset change the GCOV path
+    subdataset_path = f'/science/LSAR/{nisar_product}/grids/frequency{frequency}/{var_name}'
     uri = f'NETCDF:"{h5_path}":{subdataset_path}'
 
     with rasterio.open(uri) as src:
@@ -71,6 +85,6 @@ for var_name in vars_to_extract:
             'transform': clipped_transform,
             'crs': CRS.from_epsg(target_epsg)
         })
-
-        with rasterio.open(output_path+f'/{output_filename_prefix}_{var_name}_{date}_clip.tif', 'w', **out_meta) as dst:
+        var_name = var_name.replace('/', '_')
+        with rasterio.open(output_path+f'/NISAR_{nisar_product}_{var_name}_{date}_clip.tif', 'w', **out_meta) as dst:
             dst.write(clipped_data, 1)
