@@ -1,11 +1,12 @@
 <div align="center"><img alt="rcfdtools" src="https://github.com/rcfdtools/rcfdtools/blob/main/file/graph/rcfdtools.svg" width="260px"></div>
 
-# NISAR
 
-NISAR (NASA-ISRO Synthetic Aperture Radar) is an active Earth-observing radar satellite jointly developed by NASA and the Indian Space Research Organisation (ISRO), launched on July 30, 2025. https://science.nasa.gov/mission/nisar/
+# NASA-ISRO Synthetic Aperture Radar
 
+NISAR is an active Earth-observing radar satellite jointly developed by NASA and the Indian Space Research Organisation (ISRO), launched on July 30, 2025. https://science.nasa.gov/mission/nisar/
 
-## NISAR processing in QGIS
+* [English training](https://www.earthdata.nasa.gov/learn/trainings/harnessing-nisar-next-generation-radar-observations-earth-applications)
+* [Spanish training](https://www.earthdata.nasa.gov/es/learn/trainings/nisar-nuevas-observaciones-de-radar-para-aplicaciones-terrestres)
 
 📦Sample: [Laguna de Fúquene - Colombia - South America](https://github.com/rcfdtools/R.TSIG/blob/main/file/data/NISAR/LagunaFuqueneColombia/LagunaFuqueneColombia.zip)
 
@@ -15,39 +16,8 @@ Dataset used in sample:
 * NISAR_L2_PR_GUNW_033_083_D_086_034_2000_SH_20261017T232051_20261017T232129_20261029T232051_20261029T232129_P05036_N_F_J_001.h5
 * NISAR_L2_PR_GUNW_037_083_D_086_038_4000_SH_20261204T232053_20261204T232129_20261216T232054_20261216T232131_P05036_N_F_J_001
 
-0. From a polygon layer extract the layer extent into a CRS 4326. _Processing Toolbox / Layer Tools / Extract Layer Extent_
-1. Download two or multiple different date datasets in h5 format from https://search.asf.alaska.edu/
 
-* Area of interest / Import file (shapefile)
-* Product filters / Science Product: NISAR (GCOV are already the covariance matrix corrected)
-* Product filters / Product Configuration: Production
-
-2. Clip the .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py or export and clip manually the frequencyA/HVHV or HHHH in both dates to GeoTIFF images as _Older_GCOV_HVHV.tif_ and _Newer_GCOV_HVHV.tif_
-5. Calculate the differences between two dates with Log-Ratio Calculation (converting to decibels) in Raster Calculator and save as _NISAR_GCOV_HVHV_Clip_Difference.tif_:
-
-General expression: _(("Newer_GCOV_HVHV@1" > 0) AND ("Older_GCOV_HVHV@1" > 0)) * (10 * log10("Newer_GCOV_HVHV@1" / "Older_GCOV_HVHV@1"))_
-
-Sample: _(("NISAR_GCOV_HHHH_20261204_Clip@1"> 0) AND ("NISAR_GCOV_HHHH_20260619_Clip@1" > 0)) * (10 * log10("NISAR_GCOV_HHHH_20261204_Clip@1"/"NISAR_GCOV_HHHH_20260619_Clip@1"))_
-
-4. Binarization with Raster Calculator (>2 or >3 or user value)
-
-Binary: _if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3 OR "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, 1, 0)_, save as _NISAR_GCOV_HVHV_Clip_Binary.tif_
-
-Binary signed: _if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, -1, 0))_, save as _NISAR_GCOV_HVHV_Clip_Binary_Signed.tif_ 
-
-5. With _Raster Analysis / Raster Layer Unique Values Report_, get the pixel count for the binary and the signed binary raster
-
-> Complementary: changes between dates can be also be performed through a raster composite with _GDAL / Raster Miscellaneous / Buil Virtual Raster_ (Place each input file into a separated band).
-
-Water bodies bondaries also can be interpreted from the NISAR GUNW Unwrapped Interferogram HH Connected Components:
-
-1. _GDAL / Raster Analysis / Sieve_ (Threshold: 50), for e.g.NISAR_GUNW_unwrappedInterferogram_HH_connectedComponents_20261017_clip.tif
-2. _GDAL / Raster Conversion / Polygonize (raster to vector)_ for the Sieve raster map
-3. _Vector Geometry / Simplify (Distance Douglas-Peucker: 80 meters or the raster resolution)_ the polygon vector layer
-4. _Vector Geometry / Smooth (Iterations: 10, Offset: 0.25, Maximum node angle: 180)_ the simplified polygon layer
-
-
-## Choose the Right GCOV Subdataset
+### Choose the Right GCOV Subdataset
 
 GCOV files contain covariance matrix elements inside science/LSAR/GCOV/grids/frequencyA (and frequencyB if available). Pick the diagonal intensity terms—not the off-diagonal complex cross-products (HHHH, HVHV, VVVV):
 
@@ -55,18 +25,68 @@ GCOV files contain covariance matrix elements inside science/LSAR/GCOV/grids/fre
 * HVHV (Cross-polarization): Best for tracking forest degradation, crop growth, or biomass changes (sensitive to volume scattering from vegetation).
 
 
-## Handle NoData & Zero Values
+### Handle NoData & Zero Values
 
 GCOV rasters often have 0 or NaN values around the image borders (layover/shadow masks or swath edges). Dividing by 0 or taking log10(0) will produce inf or -inf pixels that break your color stretch.
 
 Clean Expression: To prevent division-by-zero errors directly inside the Raster Calculator, mask out zero or negative pixels using a conditional multiplier: _(("Newer_GCOV@1" > 0) AND ("Older_GCOV@1" > 0)) * (10 * log10("Newer_GCOV@1" / "Older_GCOV@1"))_
 
 
-## Interpret and Style the Output
+### Interpret and Style the Output
 
 * How to Read Values. Values near 0 dB indicate no change. A +3 dB change means radar backscatter power doubled in the newer image, while -3 dB means it halved.
 * Symbology: Open Layer Properties > Symbology, set Render Type to Singleband pseudocolor, and apply a diverging color ramp (such as RdBu or BrBG) centered at 0 (e.g., Min -5, Max +5) to clearly highlight backscatter increases versus decreases.
 * Speckle Reduction (Optional). SAR images naturally contain grainy speckle noise. If the difference map looks noisy, run GDAL > Raster analysis > Sieve or apply a Median Filter (via SAGA or GRASS in the Processing Toolbox) before or after calculating the ratio.
+
+
+## 1. NISAR Difference Map
+
+This procedure calculates the difference between two different GCOV dataset dates and allows to identify e.g., water bodies, eutrophication or general loss or gain changes.  
+
+0. From a polygon layer extract the layer extent into a CRS 4326. _Processing Toolbox / Layer Tools / Extract Layer Extent_
+
+1. Download two or multiple different date datasets in .h5 format from https://search.asf.alaska.edu/ with the follow parameters:
+
+* Area of interest / Import file (shapefile)
+* Product filters / Science Product: NISAR (GCOV are already the covariance matrix corrected)
+* Product filters / Product Configuration: Production
+
+2. Clip the .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py or export and clip manually the frequencyA/HVHV or HHHH in both dates to GeoTIFF images as _Older_GCOV_HVHV.tif_ and _Newer_GCOV_HVHV.tif_
+
+3. Calculate the differences between two dates with Log-Ratio Calculation (converting to decibels) in Raster Calculator and save as _NISAR_GCOV_HVHV_Clip_Difference.tif_:
+
+General expression: `(("Newer_GCOV_HVHV@1" > 0) AND ("Older_GCOV_HVHV@1" > 0)) * (10 * log10("Newer_GCOV_HVHV@1" / "Older_GCOV_HVHV@1"))`
+
+Sample: `(("NISAR_GCOV_HHHH_20261204_Clip@1"> 0) AND ("NISAR_GCOV_HHHH_20260619_Clip@1" > 0)) * (10 * log10("NISAR_GCOV_HHHH_20261204_Clip@1"/"NISAR_GCOV_HHHH_20260619_Clip@1"))`
+
+4. Binarization with Raster Calculator (>2 or >3 or user value)
+
+Binary: `if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3 OR "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, 1, 0)_, save as _NISAR_GCOV_HVHV_Clip_Binary.tif`
+
+Binary signed: `if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, -1, 0))_, save as _NISAR_GCOV_HVHV_Clip_Binary_Signed.tif`
+
+5. With _Raster Analysis / Raster Layer Unique Values Report_, get the pixel count for the binary and the signed binary raster
+
+> Complementary: changes between dates can be also be performed through a raster composite with _GDAL / Raster Miscellaneous / Buil Virtual Raster_ (Place each input file into a separated band).
+
+
+## 2. NISAR Water Bodies from GUNW Connected Components
+
+Water bodies bondaries also can be interpreted from the NISAR GUNW Unwrapped Interferogram HH Connected Components:
+
+1. _GDAL / Raster Analysis / Sieve_ (Threshold: 50), for e.g._NISAR_GUNW_unwrappedInterferogram_HH_connectedComponents_20261017_clip.tif_
+
+2. _GDAL / Raster Conversion / Polygonize (raster to vector)_ for the Sieve raster map
+
+3. _Vector Geometry / Simplify (Distance Douglas-Peucker: 80 meters or the raster resolution)_ the polygon vector layer
+
+4. _Vector Geometry / Smooth (Iterations: 10, Offset: 0.25, Maximum node angle: 180)_ the simplified polygon layer
+
+
+## 3. NISAR Land Roughness Map
+
+
+
 
 
 ## References
@@ -79,3 +99,13 @@ Clean Expression: To prevent division-by-zero errors directly inside the Raster 
 * https://nisar-docs.asf.alaska.edu/using-qgis/
 * https://bhoonidhi.nrsc.gov.in/
 * https://worldview.earthdata.nasa.gov/
+
+
+### Licencia, cláusulas y condiciones de uso
+
+_R.HydroTools es de uso libre para fines académicos, conoce nuestra [licencia, cláusulas, condiciones de uso](../../LICENSE.md) y como referenciar los contenidos publicados en este repositorio._
+
+_¡Encontraste útil este repositorio!, apoya su difusión marcando este repositorio con una ⭐ o síguenos dando clic en el botón Follow de [r.cfdtools](https://github.com/rcfdtools) en GitHub._
+
+| [:house: Inicio](../../README.md) | [:beginner: Ayuda / Colabora](https://github.com/rcfdtools/R.HydroTools/discussions/1) |
+|------------------------------------------------------------------|-------------------------------------------------------------------------------|
