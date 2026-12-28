@@ -113,17 +113,17 @@ A NISAR Land Roughness Map is a specialized geospatial visualization generated f
 
 <div align="center">
 
-| Class | Classification                    | Validation                                                           |
-|-------|:----------------------------------|:---------------------------------------------------------------------|
-| 0     | NoData                            |                                                                      |
-| 1     | Calm Water / Smooth Specular      | hh_db < -21.0                                                        |
-| 2     | Smooth Bare Soil / Pavement       | (hh_db >= -21.0) & (hh_db < -15.5) & (dprvi_hh_hv < 0.25)            |
-| 3     | Moderately Rough / Tilled Soil    | (hh_db >= -15.5) & (hh_db < -10.5) & (dprvi_hh_hv < 0.35)            |
-| 4     | Very Rough / Rocky Terrain        | (hh_db >= -10.5) & (dprvi_hh_hv < 0.40) & (spatial_roughness >= 1.2) |
-| 5     | Sparse Grass / Low Crops          | (hh_db >= -17.0) & (hh_db < -11.5) & (dprvi_hh_hv >= 0.35)           |
-| 6     | Shrubland / Open Woodland         | (hh_db >= -11.5) & (hh_db < -8.0) & (dprvi_hh_hv >= 0.45)            |
-| 7     | Dense Forest (Volume Scattering)  | (hh_db >= -8.0) & (hv_db >= -14.5) & (dprvi_hh_hv >= 0.55)           |
-| 8     | Urban / Double-Bounce Structures  | (hh_db >= -5.5) & (cross_ratio_db < -10.5)                           |
+|  Class  | Classification                    | Validation                                                           |
+|:-------:|:----------------------------------|:---------------------------------------------------------------------|
+|    0    | NoData                            |                                                                      |
+|    1    | Calm Water / Smooth Specular      | hh_db < -21.0                                                        |
+|    2    | Smooth Bare Soil / Pavement       | (hh_db >= -21.0) & (hh_db < -15.5) & (dprvi_hh_hv < 0.25)            |
+|    3    | Moderately Rough / Tilled Soil    | (hh_db >= -15.5) & (hh_db < -10.5) & (dprvi_hh_hv < 0.35)            |
+|    4    | Very Rough / Rocky Terrain        | (hh_db >= -10.5) & (dprvi_hh_hv < 0.40) & (spatial_roughness >= 1.2) |
+|    5    | Sparse Grass / Low Crops          | (hh_db >= -17.0) & (hh_db < -11.5) & (dprvi_hh_hv >= 0.35)           |
+|    6    | Shrubland / Open Woodland         | (hh_db >= -11.5) & (hh_db < -8.0) & (dprvi_hh_hv >= 0.45)            |
+|    7    | Dense Forest (Volume Scattering)  | (hh_db >= -8.0) & (hv_db >= -14.5) & (dprvi_hh_hv >= 0.55)           |
+|    8    | Urban / Double-Bounce Structures  | (hh_db >= -5.5) & (cross_ratio_db < -10.5)                           |
 
 </div>
 
