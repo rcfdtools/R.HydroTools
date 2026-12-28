@@ -54,7 +54,7 @@ This procedure calculates the difference between two different GCOV dataset date
 * Product filters / Science Product: NISAR (GCOV are already the covariance matrix corrected)
 * Product filters / Product Configuration: Production
 
-2. Clip the GCOV .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py or export and clip manually the frequencyA/HVHV or HHHH in both dates to GeoTIFF images as _Older_GCOV_HVHV.tif_ and _Newer_GCOV_HVHV.tif_
+2. Clip the GCOV .n5 files to a specific limit with [python_nisar_clip.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py) or export and clip manually the frequencyA/HVHV or HHHH in both dates to GeoTIFF images as _Older_GCOV_HVHV.tif_ and _Newer_GCOV_HVHV.tif_
 
 3. Calculate the differences between two dates with Log-Ratio Calculation (converting to decibels) in Raster Calculator and save as _NISAR_GCOV_HVHV_Clip_Difference.tif_:
 
@@ -77,7 +77,7 @@ Binary signed: `if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_
 
 Water bodies bondaries also can be interpreted from the NISAR GUNW Unwrapped Interferogram HH Connected Components:
 
-0. Clip the GUNW .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py
+0. Clip the GUNW .n5 files to a specific limit with [python_nisar_clip.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py)
 
 1. _GDAL / Raster Analysis / Sieve_ (Threshold: 50), for e.g._NISAR_GUNW_unwrappedInterferogram_HH_connectedComponents_20261017_clip.tif_
 
@@ -105,7 +105,7 @@ A NISAR Land Roughness Map is a specialized geospatial visualization generated f
 * **Forests & Biomass**. Measuring the structural complexity of vegetation helps scientists estimate forest density, track deforestation, and monitor global carbon storage.
 * **Geology & Hazards**. Roughness changes help identify fresh landslide debris, volcanic lava flows, and shifts in sea ice age or thickness.
 
-0. From Python, clip the GUNW .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py
+0. From Python, clip the GUNW .n5 files to a specific limit with [python_nisar_clip.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py)
 
 1. From Python, execute the script [python_nisar_roughness_map.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_roughness_map.py)
 
