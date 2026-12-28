@@ -1,5 +1,5 @@
-# NISAR Roughness Map
-#
+# NISAR Land Roughness Map
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_roughness_map.py
 # Procedure:
 # 0. Download the NISAR GCOV required data from https://search.asf.alaska.edu/
 # 1. Execute the NISAR spatial clip and GeoTIFF conversion with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py
@@ -9,7 +9,7 @@
 import numpy as np
 import xarray as xr
 
-# 1. Load GCOV linear gamma-0GeoTIFFs (requires rioxarray installed as engine)
+# 1. Load GCOV linear gamma-0 GeoTIFFs (requires rioxarray installed as engine)
 main_path = 'C:/Temp/' # ● Your local project directory
 date = '20260619' # ● NISAR capture date to set in exported file names
 hh_lin = xr.open_dataarray(main_path+"NISAR_GCOV_HHHH_20260619_clip.tif", engine="rasterio").squeeze()

@@ -127,6 +127,8 @@ A NISAR Land Roughness Map is a specialized geospatial visualization generated f
 
 </div>
 
+4.  _GDAL / Raster Analysis / Sieve_ (Threshold: 50) over the two results maps integrated isolated pixels into the main identified areas.
+
 
 ## References
 
