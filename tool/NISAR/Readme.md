@@ -54,7 +54,7 @@ This procedure calculates the difference between two different GCOV dataset date
 * Product filters / Science Product: NISAR (GCOV are already the covariance matrix corrected)
 * Product filters / Product Configuration: Production
 
-2. Clip the .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py or export and clip manually the frequencyA/HVHV or HHHH in both dates to GeoTIFF images as _Older_GCOV_HVHV.tif_ and _Newer_GCOV_HVHV.tif_
+2. Clip the GCOV .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py or export and clip manually the frequencyA/HVHV or HHHH in both dates to GeoTIFF images as _Older_GCOV_HVHV.tif_ and _Newer_GCOV_HVHV.tif_
 
 3. Calculate the differences between two dates with Log-Ratio Calculation (converting to decibels) in Raster Calculator and save as _NISAR_GCOV_HVHV_Clip_Difference.tif_:
 
@@ -76,6 +76,8 @@ Binary signed: `if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_
 ## 2. NISAR Water Bodies from GUNW Connected Components
 
 Water bodies bondaries also can be interpreted from the NISAR GUNW Unwrapped Interferogram HH Connected Components:
+
+0. Clip the GUNW .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py
 
 1. _GDAL / Raster Analysis / Sieve_ (Threshold: 50), for e.g._NISAR_GUNW_unwrappedInterferogram_HH_connectedComponents_20261017_clip.tif_
 
