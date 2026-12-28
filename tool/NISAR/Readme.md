@@ -10,7 +10,7 @@ NISAR is an active Earth-observing radar satellite jointly developed by NASA and
 
 📦Sample: [Laguna de Fúquene - Colombia - South America](https://github.com/rcfdtools/R.TSIG/blob/main/file/data/NISAR/LagunaFuqueneColombia/LagunaFuqueneColombia.zip)
 
-Dataset used in sample:
+Datasets used in sample:
 * NISAR_L2_PR_GCOV_023_083_D_086_4005_DHDH_A_20260619T232055_20260619T232129_P05023_N_F_J_001.n5
 * NISAR_L2_PR_GCOV_037_083_D_086_4005_DHDH_A_20261204T232053_20261204T232129_P05036_N_F_J_001.n5
 * NISAR_L2_PR_GUNW_033_083_D_086_034_2000_SH_20261017T232051_20261017T232129_20261029T232051_20261029T232129_P05036_N_F_J_001.h5
@@ -90,6 +90,24 @@ Water bodies bondaries also can be interpreted from the NISAR GUNW Unwrapped Int
 
 ## 3. NISAR Land Roughness Map
 
+A NISAR Land Roughness Map is a specialized geospatial visualization generated from radar data captured by the NASA-ISRO Synthetic Aperture Radar (NISAR) satellite, showing the physical texture, structural complexity, and micro-topography of Earth's surface. Unlike standard optical satellite imagery that takes photographs using sunlight, NISAR actively bounces microwave signals off the ground to measure how "smooth" or "bumpy" a landscape is—even through thick clouds, dense forest canopies, and total darkness.
+
+**How It Works**
+
+* **Radar Backscatter**. NISAR transmits microwave pulses toward Earth and measures the strength of the signal that bounces back (known as backscatter). Smooth surfaces—like calm water, paved roads, or flat desert sand—deflect radar signals away from the satellite, appearing dark on the map. Rough surfaces—like dense forests, urban buildings, plowed soil, or jagged lava flows—scatter the signal in many directions, returning a strong reflection that appears bright.
+* **Dual-Frequency Wavelengths**. NISAR is the first satellite mission to simultaneously use two different radar frequencies: NASA’s L-band (~24 cm wavelength) and ISRO’s S-band (~9.4 cm wavelength). Because longer wavelengths interact with larger objects (like tree trunks and boulders) while shorter wavelengths bounce off smaller features (like leaves and crop stalks), combining both creates a multi-scale profile of surface roughness.
+* **Quantitative Measurement**. In scientific and agricultural applications, researchers use NISAR’s polarimetric data (such as Geocoded Polarimetric Covariance, or GCOV) to calculate Root Mean Square Height (\(H_{rms}\))—a precise metric of soil surface roughness measured down to fractions of a centimeter.
+
+**Key Applications**
+
+* **Agriculture & Soil Moisture**. Separating surface texture from water content is critical for tracking soil moisture. Roughness maps allow hydrologists and farmers to monitor tillage practices, crop growth stages, and irrigation needs.
+* **Flood & Disaster Mapping**. Because standing floodwater creates a smooth, mirror-like surface compared to the rough terrain around it, comparing before-and-after backscatter maps highlights flooded areas beneath cloud cover.
+* **Forests & Biomass**. Measuring the structural complexity of vegetation helps scientists estimate forest density, track deforestation, and monitor global carbon storage.
+* **Geology & Hazards**. Roughness changes help identify fresh landslide debris, volcanic lava flows, and shifts in sea ice age or thickness.
+
+0. Clip the GUNW .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py
+
+1. Load and Convert NISAR .tif Bands to Decibels (dB): NISAR GCOV diagonal covariance terms (HHHH, HVHV, VVVV) are stored as linear terrain-flattened γ⁰ power. Convert them to decibels (\(10 \cdot \log_{10}(\gamma^0)\)) to compress the dynamic range and separate surface roughness from volume scattering.
 
 
 
