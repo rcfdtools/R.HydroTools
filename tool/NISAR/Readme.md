@@ -111,7 +111,7 @@ A NISAR Land Roughness Map is a specialized geospatial visualization generated f
 
 3. In QGIS, load the _NISAR_GCOV_Land_Roughness_YYYYMMDD.tif_ and _NISAR_GCOV_Land_Roughness_Class_YYYYMMDD.tif_. The class values correspond to:
 
-<div text-align: center>
+<div align="center">
 
 | Class | Classification                    | Validation                                                           |
 |-------|:----------------------------------|:---------------------------------------------------------------------|
