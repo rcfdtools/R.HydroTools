@@ -17,6 +17,9 @@ Dataset used in sample:
 * NISAR_L2_PR_GUNW_037_083_D_086_038_4000_SH_20261204T232053_20261204T232129_20261216T232054_20261216T232131_P05036_N_F_J_001
 
 
+## 0. General Information
+
+
 ### Choose the Right GCOV Subdataset
 
 GCOV files contain covariance matrix elements inside science/LSAR/GCOV/grids/frequencyA (and frequencyB if available). Pick the diagonal intensity terms—not the off-diagonal complex cross-products (HHHH, HVHV, VVVV):
