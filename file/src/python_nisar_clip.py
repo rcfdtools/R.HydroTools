@@ -1,4 +1,4 @@
-# Clip a .n5 NISAR GCOV file with user coordinate extent limits
+# Clip a .n5 NISAR GCOV or GUNW dataset with user extent coordinate limits
 # https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py
 # https://github.com/rcfdtools/R.TSIG/tree/main/file/data/NISAR
 # Running info: This script has to be run directly in Python Standalone
