@@ -105,11 +105,27 @@ A NISAR Land Roughness Map is a specialized geospatial visualization generated f
 * **Forests & Biomass**. Measuring the structural complexity of vegetation helps scientists estimate forest density, track deforestation, and monitor global carbon storage.
 * **Geology & Hazards**. Roughness changes help identify fresh landslide debris, volcanic lava flows, and shifts in sea ice age or thickness.
 
-0. Clip the GUNW .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py
+0. From Python, clip the GUNW .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py
 
-1. Load and Convert NISAR .tif Bands to Decibels (dB): NISAR GCOV diagonal covariance terms (HHHH, HVHV, VVVV) are stored as linear terrain-flattened γ⁰ power. Convert them to decibels (\(10 \cdot \log_{10}(\gamma^0)\)) to compress the dynamic range and separate surface roughness from volume scattering.
+1. From Python, execute the script [python_nisar_roughness_map.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_roughness_map.py)
 
+3. In QGIS, load the _NISAR_GCOV_Land_Roughness_YYYYMMDD.tif_ and _NISAR_GCOV_Land_Roughness_Class_YYYYMMDD.tif_. The class values correspond to:
 
+<div text-align: center>
+
+| Class | Classification                    | Validation                                                           |
+|-------|:----------------------------------|:---------------------------------------------------------------------|
+| 0     | NoData                            |                                                                      |
+| 1     | Calm Water / Smooth Specular      | hh_db < -21.0                                                        |
+| 2     | Smooth Bare Soil / Pavement       | (hh_db >= -21.0) & (hh_db < -15.5) & (dprvi_hh_hv < 0.25)            |
+| 3     | Moderately Rough / Tilled Soil    | (hh_db >= -15.5) & (hh_db < -10.5) & (dprvi_hh_hv < 0.35)            |
+| 4     | Very Rough / Rocky Terrain        | (hh_db >= -10.5) & (dprvi_hh_hv < 0.40) & (spatial_roughness >= 1.2) |
+| 5     | Sparse Grass / Low Crops          | (hh_db >= -17.0) & (hh_db < -11.5) & (dprvi_hh_hv >= 0.35)           |
+| 6     | Shrubland / Open Woodland         | (hh_db >= -11.5) & (hh_db < -8.0) & (dprvi_hh_hv >= 0.45)            |
+| 7     | Dense Forest (Volume Scattering)  | (hh_db >= -8.0) & (hv_db >= -14.5) & (dprvi_hh_hv >= 0.55)           |
+| 8     | Urban / Double-Bounce Structures  | (hh_db >= -5.5) & (cross_ratio_db < -10.5)                           |
+
+</div>
 
 
 ## References
