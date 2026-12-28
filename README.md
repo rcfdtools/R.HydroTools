@@ -131,7 +131,7 @@ En el desarrollo de proyectos con componente geográfico, es necesario conocer l
 | [Convertir una tabla o dataset dinámico en una tabla de registros apilados](tool/UnpivotTable)                                           | Este script permite crear una tabla de registros apilados de series de tiempo para cargue masivo y visualización en GIS.                                                                                                                                                                                                                                                                                                                                                                                                           | Python   |
 
 
-### 4. Complementary Source Code Scripts
+### 4. General Source Code Scripts
 
 Complementary scripts used in the [rcfdtools](https://github.com/rcfdtools) courses.
 
