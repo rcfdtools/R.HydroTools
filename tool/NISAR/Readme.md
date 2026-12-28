@@ -8,7 +8,7 @@ NISAR is an active Earth-observing radar satellite jointly developed by NASA and
 * [English training](https://www.earthdata.nasa.gov/learn/trainings/harnessing-nisar-next-generation-radar-observations-earth-applications)
 * [Spanish training](https://www.earthdata.nasa.gov/es/learn/trainings/nisar-nuevas-observaciones-de-radar-para-aplicaciones-terrestres)
 
-📦Sample: [Laguna de Fúquene - Colombia - South America](https://github.com/rcfdtools/R.TSIG/blob/main/file/data/NISAR/LagunaFuqueneColombia/LagunaFuqueneColombia.zip)
+📦Sample: [Laguna de Fúquene - Colombia - South America](https://github.com/rcfdtools/R.HydroTools/blob/main/tool/NISAR/file/data/LagunaFuqueneColombia/LagunaFuqueneColombia.zip)
 
 Datasets used in sample:
 * NISAR_L2_PR_GCOV_023_083_D_086_4005_DHDH_A_20260619T232055_20260619T232129_P05023_N_F_J_001.n5
@@ -140,6 +140,7 @@ A NISAR Land Roughness Map is a specialized geospatial visualization generated f
 * https://nisar-docs.asf.alaska.edu/using-qgis/
 * https://bhoonidhi.nrsc.gov.in/
 * https://worldview.earthdata.nasa.gov/
+* [NASA - SAR Vegetation Indices](https://earthdata.nasa.gov/s3fs-public/2025-04/SAR_VegIndices_1page_new.pdf)
 
 
 ### Licencia, cláusulas y condiciones de uso
