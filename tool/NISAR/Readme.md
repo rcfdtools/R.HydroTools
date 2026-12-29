@@ -82,17 +82,22 @@ Binary (_NISAR_GCOV_HVHV_Clip_Binary.tif_):
 if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3 OR "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, 1, 0) 
 ```
 
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary.jpg" width="100%"><sub><br>NISAR Difference Binary (2026/06/19 & 2026/12/04)</sub></div><br>
+
 Binary signed (_NISAR_GCOV_HVHV_Clip_Binary_Signed.tif_):
 ```
 if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, -1, 0))
 ```
 
-<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary.jpg" width="100%"><sub><br>NISAR Difference Binary (2026/06/19 & 2026/12/04)</sub></div><br>
 <div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary_Signed.jpg" width="100%"><sub><br>NISAR Difference Binary Signed (2026/06/19 & 2026/12/04)</sub></div><br>
 
 5. Convert the Float Binary map values into an Integers map values with _GDAL / Raster Conversion / Translate_ (convert format, set Int16 in Advanced Parameters), save as NISAR_GCOV_HVHV_Clip_Binary_Signed_Integer.tif
 
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary_Signed_Integer.jpg" width="100%"><sub><br>NISAR Difference Binary Signed Integer (2026/06/19 & 2026/12/04)</sub></div><br>
+
 6. Dissolve isolated pixels with _GDAL / Raster Analysis / Sieve_ (e.g., Threshold: 64), save as NISAR_GCOV_HVHV_Clip_Binary_Signed_Integer_Sieve64.tif
+
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary_Signed_Integer_Sieve64.jpg" width="100%"><sub><br>NISAR Difference Binary Signed Integer Sieve 64 (2026/06/19 & 2026/12/04)</sub></div><br>
 
 7. With _Raster Analysis / Raster Layer Unique Values Report_, get the pixel count for the binary and the signed binary raster
 
