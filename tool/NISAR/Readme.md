@@ -63,17 +63,21 @@ This procedure calculates the difference between two different GCOV dataset date
 
 3. Calculate the differences between two dates with Log-Ratio Calculation (converting to decibels) in Raster Calculator and save as _NISAR_GCOV_HVHV_Clip_Difference.tif_
 
-General expression: `(("Newer_GCOV_HVHV@1" > 0) AND ("Older_GCOV_HVHV@1" > 0)) * (10 * log10("Newer_GCOV_HVHV@1" / "Older_GCOV_HVHV@1"))`
+General expression:
+```(("Newer_GCOV_HVHV@1" > 0) AND ("Older_GCOV_HVHV@1" > 0)) * (10 * log10("Newer_GCOV_HVHV@1" / "Older_GCOV_HVHV@1"))```
 
-Sample: `(("NISAR_GCOV_HHHH_20261204_Clip@1"> 0) AND ("NISAR_GCOV_HHHH_20260619_Clip@1" > 0)) * (10 * log10("NISAR_GCOV_HHHH_20261204_Clip@1"/"NISAR_GCOV_HHHH_20260619_Clip@1"))`
+Sample:
+```(("NISAR_GCOV_HHHH_20261204_Clip@1"> 0) AND ("NISAR_GCOV_HHHH_20260619_Clip@1" > 0)) * (10 * log10("NISAR_GCOV_HHHH_20261204_Clip@1"/"NISAR_GCOV_HHHH_20260619_Clip@1"))```
 
 <div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Difference.jpg" width="100%"><sub><br>NISAR Difference (2026/06/19 & 2026/12/04)</sub></div><br>
 
 4. Binarization with Raster Calculator (>2 or >3 or user value)
 
-Binary: `if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3 OR "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, 1, 0)_, save as _NISAR_GCOV_HVHV_Clip_Binary.tif`
+Binary:
+```if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3 OR "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, 1, 0)_, save as _NISAR_GCOV_HVHV_Clip_Binary.tif```
 
-Binary signed: `if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, -1, 0))_, save as _NISAR_GCOV_HVHV_Clip_Binary_Signed.tif`
+Binary signed:
+```if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, -1, 0))_, save as _NISAR_GCOV_HVHV_Clip_Binary_Signed.tif```
 
 <div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary.jpg" width="100%"><sub><br>NISAR Difference Binary (2026/06/19 & 2026/12/04)</sub></div><br>
 <div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary_Signed.jpg" width="100%"><sub><br>NISAR Difference Binary Signed (2026/06/19 & 2026/12/04)</sub></div><br>
@@ -86,12 +90,7 @@ Binary signed: `if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_
 
 8. Polygonize
 
-> Complementary: changes between dates can be also be performed through a raster composite with _GDAL / Raster Miscellaneous / Build Virtual Raster_ (Place each input file into a separated band).
-
-
-
-
-
+> Complementary: changes between dates can be performed through a raster composite with _GDAL / Raster Miscellaneous / Build Virtual Raster_ (Place each input file into a separated band).
 
 
 ## 2. NISAR Water Bodies from GUNW Connected Components
