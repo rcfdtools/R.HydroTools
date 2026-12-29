@@ -101,7 +101,7 @@ if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_HVHV_Clip_Differ
 
 7. With _Raster Analysis / Raster Layer Unique Values Report_, get the pixel count for the binary and the signed binary raster
 
-8. Polygonize
+8. With _GDAL / Raster Conversion / Polygonize (raster to vector)_, get the difference polygons and with the Edit Mode delete all the external areas around the water body.
 
 > Complementary: changes between dates can be performed through a raster composite with _GDAL / Raster Miscellaneous / Build Virtual Raster_ (Place each input file into a separated band).
 
