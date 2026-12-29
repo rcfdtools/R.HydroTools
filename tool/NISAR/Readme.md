@@ -72,8 +72,12 @@ Binary signed: `if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_
 
 > Complementary: changes between dates can be also be performed through a raster composite with _GDAL / Raster Miscellaneous / Build Virtual Raster_ (Place each input file into a separated band).
 
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_GCOV_HVHV_20260619_clip.jpg" width="100%"><sub><br>NISAR_GCOV_HVHV_20260619_clip.tif</sub></div>
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_GCOV_HVHV_20261204_clip.jpg" width="100%"><sub><br>NISAR_GCOV_HVHV_20261204_clip.tif</sub></div>
 <div align="center"><img alt="rcfdtools" src="file/graph/QGIS_GoogleSatellite.jpg" width="100%"><sub><br>Laguna de Fúquene - Colombia (Google Satellite)</sub></div>
-<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Difference.jpg" width="100%"><sub><br>NISAR Difference (2026/06/19 vs. 2026/12/04)</sub></div>
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Difference.jpg" width="100%"><sub><br>NISAR Difference (2026/06/19 & 2026/12/04)</sub></div>
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary.jpg" width="100%"><sub><br>NISAR Difference Binary (2026/06/19 & 2026/12/04)</sub></div>
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary_Signed.jpg" width="100%"><sub><br>NISAR Difference Binary Signed (2026/06/19 & 2026/12/04)</sub></div>
 
 
 ## 2. NISAR Water Bodies from GUNW Connected Components
