@@ -5,6 +5,8 @@
 
 NISAR is an active Earth-observing radar satellite jointly developed by NASA and the Indian Space Research Organisation (ISRO), launched on July 30, 2025. https://science.nasa.gov/mission/nisar/
 
+<div align="center"><img alt="rcfdtools" src="file/graph/NISAR.jpg" width="60%"><sub><br>NISAR Satellite Signals (Generated with Gemini)</sub></div><br>
+
 * [English training](https://www.earthdata.nasa.gov/learn/trainings/harnessing-nisar-next-generation-radar-observations-earth-applications)
 * [Spanish training](https://www.earthdata.nasa.gov/es/learn/trainings/nisar-nuevas-observaciones-de-radar-para-aplicaciones-terrestres)
 
