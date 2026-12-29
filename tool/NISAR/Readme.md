@@ -70,7 +70,7 @@ Binary signed: `if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_
 
 5. With _Raster Analysis / Raster Layer Unique Values Report_, get the pixel count for the binary and the signed binary raster
 
-> Complementary: changes between dates can be also be performed through a raster composite with _GDAL / Raster Miscellaneous / Buil Virtual Raster_ (Place each input file into a separated band).
+> Complementary: changes between dates can be also be performed through a raster composite with _GDAL / Raster Miscellaneous / Build Virtual Raster_ (Place each input file into a separated band).
 
 <div align="center"><img alt="rcfdtools" src="file/graph/QGIS_GoogleSatellite.jpg" width="100%"><sub>Laguna de Fúquene - Colombia (Google Satellite)</sub></div>
 <div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Difference.jpg" width="100%"><sub>NISAR Difference (2026/06/19 vs. 2026/12/04</sub></div>
