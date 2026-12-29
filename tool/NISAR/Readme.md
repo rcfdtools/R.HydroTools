@@ -48,6 +48,8 @@ This procedure calculates the difference between two different GCOV dataset date
 
 0. From a polygon layer extract the layer extent into a CRS 4326. _Processing Toolbox / Layer Tools / Extract Layer Extent_
 
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_GoogleSatellite.jpg" width="100%"><sub><br>Laguna de Fúquene - Colombia (Google Satellite)</sub></div><br>
+
 1. Download two or multiple different date datasets in .h5 format from https://search.asf.alaska.edu/ with the follow parameters:
 
 * Area of interest / Import file (shapefile)
@@ -56,11 +58,16 @@ This procedure calculates the difference between two different GCOV dataset date
 
 2. Clip the GCOV .n5 files to a specific limit with [python_nisar_clip.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py) or export and clip manually the frequencyA/HVHV or HHHH in both dates to GeoTIFF images as _Older_GCOV_HVHV.tif_ and _Newer_GCOV_HVHV.tif_
 
-3. Calculate the differences between two dates with Log-Ratio Calculation (converting to decibels) in Raster Calculator and save as _NISAR_GCOV_HVHV_Clip_Difference.tif_:
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_GCOV_HVHV_20260619_clip.jpg" width="100%"><sub><br>NISAR_GCOV_HVHV_20260619_clip.tif</sub></div><br>
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_GCOV_HVHV_20261204_clip.jpg" width="100%"><sub><br>NISAR_GCOV_HVHV_20261204_clip.tif</sub></div><br>
+
+3. Calculate the differences between two dates with Log-Ratio Calculation (converting to decibels) in Raster Calculator and save as _NISAR_GCOV_HVHV_Clip_Difference.tif_
 
 General expression: `(("Newer_GCOV_HVHV@1" > 0) AND ("Older_GCOV_HVHV@1" > 0)) * (10 * log10("Newer_GCOV_HVHV@1" / "Older_GCOV_HVHV@1"))`
 
 Sample: `(("NISAR_GCOV_HHHH_20261204_Clip@1"> 0) AND ("NISAR_GCOV_HHHH_20260619_Clip@1" > 0)) * (10 * log10("NISAR_GCOV_HHHH_20261204_Clip@1"/"NISAR_GCOV_HHHH_20260619_Clip@1"))`
+
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Difference.jpg" width="100%"><sub><br>NISAR Difference (2026/06/19 & 2026/12/04)</sub></div><br>
 
 4. Binarization with Raster Calculator (>2 or >3 or user value)
 
@@ -68,16 +75,23 @@ Binary: `if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3 OR "NISAR_GCOV_HVHV_Clip_Di
 
 Binary signed: `if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, -1, 0))_, save as _NISAR_GCOV_HVHV_Clip_Binary_Signed.tif`
 
-5. With _Raster Analysis / Raster Layer Unique Values Report_, get the pixel count for the binary and the signed binary raster
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary.jpg" width="100%"><sub><br>NISAR Difference Binary (2026/06/19 & 2026/12/04)</sub></div><br>
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary_Signed.jpg" width="100%"><sub><br>NISAR Difference Binary Signed (2026/06/19 & 2026/12/04)</sub></div><br>
+
+5. Convert the Float Binary map values into an Integers map values with _GDAL / Raster Conversion / Translate_ (convert format, set Int16 in Advanced Parameters), save as NISAR_GCOV_HVHV_Clip_Binary_Signed_Integer.tif
+
+6. Dissolve isolated pixels with _GDAL / Raster Analysis / Sieve_ (e.g., Threshold: 64), save as NISAR_GCOV_HVHV_Clip_Binary_Signed_Integer_Sieve64.tif
+
+7. With _Raster Analysis / Raster Layer Unique Values Report_, get the pixel count for the binary and the signed binary raster
+
+8. Polygonize
 
 > Complementary: changes between dates can be also be performed through a raster composite with _GDAL / Raster Miscellaneous / Build Virtual Raster_ (Place each input file into a separated band).
 
-<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_GoogleSatellite.jpg" width="100%"><sub><br>Laguna de Fúquene - Colombia (Google Satellite)</sub></div><br>
-<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_GCOV_HVHV_20260619_clip.jpg" width="100%"><sub><br>NISAR_GCOV_HVHV_20260619_clip.tif</sub></div><br>
-<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_GCOV_HVHV_20261204_clip.jpg" width="100%"><sub><br>NISAR_GCOV_HVHV_20261204_clip.tif</sub></div><br>
-<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Difference.jpg" width="100%"><sub><br>NISAR Difference (2026/06/19 & 2026/12/04)</sub></div><br>
-<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary.jpg" width="100%"><sub><br>NISAR Difference Binary (2026/06/19 & 2026/12/04)</sub></div><br>
-<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary_Signed.jpg" width="100%"><sub><br>NISAR Difference Binary Signed (2026/06/19 & 2026/12/04)</sub></div><br>
+
+
+
+
 
 
 ## 2. NISAR Water Bodies from GUNW Connected Components
