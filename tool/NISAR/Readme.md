@@ -167,6 +167,7 @@ A NISAR Land Roughness Map is a specialized geospatial visualization generated f
 
 ## References
 
+* https://www.earthdata.nasa.gov/data/projects/arset
 * https://www.earthdata.nasa.gov/es/learn/trainings/nisar-nuevas-observaciones-de-radar-para-aplicaciones-terrestres
 * https://www.earthdata.nasa.gov/learn/trainings/harnessing-nisar-next-generation-radar-observations-earth-applications
 * Why NISAR is the Most Important Earth Observation Mission Ever https://www.youtube.com/watch?v=QTIr9Qv3wEo
