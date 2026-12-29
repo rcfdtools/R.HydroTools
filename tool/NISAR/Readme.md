@@ -63,12 +63,12 @@ This procedure calculates the difference between two different GCOV dataset date
 
 3. Calculate the differences between two dates with Log-Ratio Calculation (converting to decibels) in Raster Calculator and save as _NISAR_GCOV_HVHV_Clip_Difference.tif_
 
-General expression:
+General expression (dB):
 ```
 (("Newer_GCOV_HVHV@1" > 0) AND ("Older_GCOV_HVHV@1" > 0)) * (10 * log10("Newer_GCOV_HVHV@1" / "Older_GCOV_HVHV@1"))
 ```
 
-Sample:
+Sample (dB):
 ```
 (("NISAR_GCOV_HHHH_20261204_Clip@1"> 0) AND ("NISAR_GCOV_HHHH_20260619_Clip@1" > 0)) * (10 * log10("NISAR_GCOV_HHHH_20261204_Clip@1"/"NISAR_GCOV_HHHH_20260619_Clip@1"))
 ```
@@ -77,14 +77,14 @@ Sample:
 
 4. Binarization with Raster Calculator (>2 or >3 or user value)
 
-Binary:
+Binary (_NISAR_GCOV_HVHV_Clip_Binary.tif_):
 ```
-if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3 OR "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, 1, 0)_, save as _NISAR_GCOV_HVHV_Clip_Binary.tif
+if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3 OR "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, 1, 0) 
 ```
 
-Binary signed:
+Binary signed (_NISAR_GCOV_HVHV_Clip_Binary_Signed.tif_):
 ```
-if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, -1, 0))_, save as _NISAR_GCOV_HVHV_Clip_Binary_Signed.tif
+if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, -1, 0))
 ```
 
 <div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_Binary.jpg" width="100%"><sub><br>NISAR Difference Binary (2026/06/19 & 2026/12/04)</sub></div><br>
