@@ -163,7 +163,13 @@ A NISAR Land Roughness Map is a specialized geospatial visualization generated f
 
 </div>
 
-4.  _GDAL / Raster Analysis / Sieve_ (Threshold: 50) over the two results maps integrated isolated pixels into the main identified areas.
+4.  _GDAL / Raster Analysis / Sieve_ (Threshold: 64) over the two results maps integrated isolated pixels into the main identified areas. Save as _NISAR_GCOV_Land_Roughness_Class_Sieve64_20260619.tif_
+
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_GCOV_Land_Roughness_20260619_clip.jpg" width="100%"><sub><br>NISAR GCOV Land Roughness (20260619)</sub></div><br>
+
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_GCOV_Land_Roughness_Class_20260619_clip.jpg" width="100%"><sub><br>NISAR GCOV Land Roughness Class (20260619)</sub></div><br>
+
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_GCOV_Land_Roughness_Class_Sieve64_20260619_clip.jpg" width="100%"><sub><br>NISAR GCOV Land Roughness Class Sieve 64 (20260619)</sub></div><br>
 
 
 ## References
