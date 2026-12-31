@@ -109,15 +109,17 @@ if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_HVHV_Clip_Differ
 
 Water bodies bondaries also can be interpreted from the NISAR GUNW Unwrapped Interferogram HH Connected Components:
 
-0. Clip the GUNW .n5 files to a specific limit with [python_nisar_clip.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py)
+0. Download and clip the GUNW .n5 files to a specific limit with [python_nisar_clip.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py)
 
-1. _GDAL / Raster Analysis / Sieve_ (Threshold: 50), for e.g._NISAR_GUNW_unwrappedInterferogram_HH_connectedComponents_20261017_clip.tif_
+1. _GDAL / Raster Analysis / Sieve_ (Threshold: 50), for e.g. _NISAR_GUNW_unwrappedInterferogram_HH_connectedComponents_20261017_clip.tif_
 
 2. _GDAL / Raster Conversion / Polygonize (raster to vector)_ for the Sieve raster map
 
 3. _Vector Geometry / Simplify (Distance Douglas-Peucker: 80 meters or the raster resolution)_ the polygon vector layer
 
 4. _Vector Geometry / Smooth (Iterations: 10, Offset: 0.25, Maximum node angle: 180)_ the simplified polygon layer
+
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_GUNW_unwrappedInterferogram_HH_connectedComponents_20261017_clip.jpg" width="100%"><sub><br>NISAR GUNW Unwrapped Interferogram HH Connected Components (20261017)</sub></div><br>
 
 
 ## 3. NISAR Land Roughness Map
