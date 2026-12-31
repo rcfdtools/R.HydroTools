@@ -121,6 +121,8 @@ Water bodies bondaries also can be interpreted from the NISAR GUNW Unwrapped Int
 
 <div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_GUNW_unwrappedInterferogram_HH_connectedComponents_20261017_clip.jpg" width="100%"><sub><br>NISAR GUNW Unwrapped Interferogram HH Connected Components (20261017)</sub></div><br>
 
+<div align="center"><img alt="rcfdtools" src="file/graph/QGIS_NISAR_GUNW_unwrappedInterferogram_HH_connectedComponents_20261204_clip.jpg" width="100%"><sub><br>NISAR GUNW Unwrapped Interferogram HH Connected Components (20261204)</sub></div><br>
+
 
 ## 3. NISAR Land Roughness Map
 
