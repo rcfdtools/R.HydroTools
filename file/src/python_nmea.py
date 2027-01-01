@@ -1,13 +1,16 @@
 # Convert a .nmea file into coordinates eliminating duplicates
+# https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nmea.py
+# In Android Developer Options set Force full GNSS measurements
 # In Android capture the GNSS location log file with Google GnssLogger App
 
 import csv
 from pynmeagps import NMEAReader, VALNONE, ERR_IGNORE
 import statistics
+from pathlib import Path
 
 main_path = 'C:/Temp/RINEX/' # ● Your local project directory
-input_file = main_path+"gnss_log_2027_01_01_10_28_10.nmea"
-output_file = main_path+"gnss_coordinates.csv"
+input_file = main_path+"gnss_log_2027_01_01_11_36_52.nmea"
+output_file = main_path+f'{Path(input_file).stem}.csv'
 
 # Map NMEA GGA quality indicators to human-readable fix types
 FIX_QUALITY = {
@@ -68,4 +71,4 @@ with open(output_file, "w", newline="", encoding="utf-8") as f:
     ])
     writer.writerows(rows)
 
-print(f"\nExported {len(rows)} unique points to {output_file}.")
+print(f"\nExported {len(rows)} unique points to {output_file}")
