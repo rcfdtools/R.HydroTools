@@ -1,5 +1,6 @@
 # Convert a .nmea file into coordinates eliminating duplicates
 # https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nmea.py
+# Works with single or doble GNSS frequency
 # In Android Developer Options set Force full GNSS measurements
 # In Android capture the GNSS location log file with Google GnssLogger App
 
